@@ -1,0 +1,677 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>El océano de Ashley 🌊</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ font-family:'Quicksand',sans-serif;
+ background:#07152d;
+ color:white;
+ overflow-x:hidden;
+ text-align:center;
+}
+
+button{font-family:inherit}
+
+#ocean{
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 50% 30%,#31547755,transparent 55%),
+ linear-gradient(180deg,#07152d,#102c4a 55%,#171d42);
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:2;
+ overflow:hidden;
+}
+
+.bubble{
+ position:absolute;
+ bottom:-40px;
+ border:1px solid #c5efff88;
+ border-radius:50%;
+ background:#b7eaff18;
+ animation:rise linear infinite;
+}
+
+@keyframes rise{
+ to{transform:translateY(-110vh) translateX(30px);opacity:0}
+}
+
+section{
+ position:relative;
+ z-index:1;
+ min-height:100vh;
+ padding:65px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+
+h1,h2{
+ font-family:'Playfair Display',serif;
+}
+
+h1{
+ font-size:clamp(43px,10vw,76px);
+ line-height:1.13;
+ margin:20px 0;
+}
+
+h2{
+ font-size:clamp(32px,7vw,48px);
+}
+
+p{
+ line-height:1.9;
+ font-size:17px;
+ color:#e0eaff;
+}
+
+.hidden{display:none!important}
+
+.eyebrow{
+ color:#d5b8ff;
+ font-size:12px;
+ letter-spacing:4px;
+ font-weight:700;
+}
+
+.hero{
+ background:
+ radial-gradient(ellipse at 50% 65%,#e28bdf22,transparent 60%);
+}
+
+.hero h1{
+ text-shadow:0 0 25px #d2a5ff88,0 0 55px #8f9eff66;
+}
+
+.hero-icon{
+ font-size:85px;
+ filter:drop-shadow(0 0 25px #a7dfff);
+ animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-17px)}
+}
+
+button.main{
+ border:1px solid #e4c8ff;
+ border-radius:40px;
+ padding:17px 29px;
+ color:white;
+ font-size:16px;
+ font-weight:700;
+ background:linear-gradient(135deg,#9a6bd1,#c16eb5);
+ box-shadow:0 0 30px #c18be966;
+ cursor:pointer;
+ transition:.3s;
+}
+
+button.main:hover{
+ transform:scale(1.06);
+}
+
+.subtitle{
+ max-width:550px;
+ margin:15px auto 28px;
+}
+
+.card{
+ width:100%;
+ max-width:600px;
+ background:#ffffffeb;
+ color:#263b62;
+ border:1px solid #ffffff;
+ border-radius:25px;
+ padding:28px;
+ box-shadow:0 10px 40px #00000030;
+ margin:18px auto;
+}
+
+.card p{color:#405477}
+
+.bottles{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;
+ width:100%;
+ max-width:570px;
+ margin:25px auto;
+}
+
+.bottle{
+ background:linear-gradient(150deg,#ffffff19,#b3d7ff12);
+ border:1px solid #c6c9ff77;
+ border-radius:22px;
+ min-height:155px;
+ padding:18px 8px;
+ color:white;
+ cursor:pointer;
+ transition:.3s;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+}
+
+.bottle:hover{
+ transform:translateY(-7px);
+ background:#d7baff30;
+ box-shadow:0 0 25px #bb9dff55;
+}
+
+.bottle .emoji{
+ font-size:49px;
+ filter:drop-shadow(0 0 12px #a7cfff);
+}
+
+.bottle strong{
+ font-size:15px;
+}
+
+.bottle small{
+ color:#cbdcff;
+ font-size:11px;
+}
+
+.overlay{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:#030a1beF;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.modal{
+ width:100%;
+ max-width:540px;
+ background:linear-gradient(145deg,#e9e5ff,#fbe5f6);
+ color:#354064;
+ border-radius:25px;
+ padding:30px 23px;
+ max-height:85vh;
+ overflow-y:auto;
+ box-shadow:0 0 50px #c5a6ff55;
+ animation:appear .4s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:scale(.85)}
+ to{opacity:1;transform:scale(1)}
+}
+
+.modal h2{color:#805aab;font-size:31px}
+
+.modal p{color:#4c537b;font-size:16px}
+
+.close{
+ margin-top:15px;
+ border:0;
+ background:#9873c3;
+ color:white;
+ border-radius:30px;
+ padding:13px 25px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.jelly-area{
+ width:100%;
+ max-width:650px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+ margin:35px auto;
+}
+
+.jelly{
+ border:0;
+ background:transparent;
+ cursor:pointer;
+ color:white;
+ font-size:12px;
+ font-weight:700;
+}
+
+.jelly span{
+ display:block;
+ font-size:60px;
+ animation:jelly 3s ease-in-out infinite;
+ filter:drop-shadow(0 0 15px #dc9aff);
+}
+
+.jelly:nth-child(2) span{animation-delay:.5s}
+.jelly:nth-child(3) span{animation-delay:1s}
+
+@keyframes jelly{
+ 50%{transform:translateY(-17px) scale(1.08)}
+}
+
+.chest{
+ font-size:100px;
+ filter:drop-shadow(0 0 25px #ffcb8e);
+ animation:float 3s infinite;
+}
+
+.big-heart{
+ font-size:100px;
+ animation:heartbeat 1.7s infinite;
+ filter:drop-shadow(0 0 30px #ff8cce);
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.17)}
+}
+
+footer{
+ position:relative;
+ z-index:1;
+ padding:25px;
+ color:#aebedc;
+ font-size:12px;
+}
+
+@media(max-width:420px){
+ .bottles{gap:10px}
+ .bottle{min-height:140px}
+ .jelly-area{gap:10px}
+ .jelly span{font-size:45px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="ocean"></div>
+<div id="particles"></div>
+
+<!-- BIENVENIDA -->
+
+<section class="hero" id="home">
+
+ <div class="eyebrow">UN PEQUEÑO UNIVERSO PARA TI</div>
+
+ <div class="hero-icon">🌊</div>
+
+ <h1>
+ Ashley,<br>
+ hay un océano<br>
+ para ti.
+ </h1>
+
+ <p class="subtitle">
+ En algún lugar de este inmenso océano he guardado
+ palabras, sentimientos y pequeños tesoros que
+ quiero que descubras.
+ </p>
+
+ <p style="font-family:'Playfair Display';font-size:21px;color:#e8ceff">
+ Este lugar tiene algo especial... es solamente tuyo.
+ </p>
+
+ <button class="main" onclick="enterOcean()">
+ Sumergirme en tu océano 🌊
+ </button>
+
+</section>
+
+<!-- BOTELLAS -->
+
+<section id="explore" class="hidden">
+
+ <div class="eyebrow">PRIMERA PARTE · LOS MENSAJES DEL MAR</div>
+
+ <h2>Pequeños tesoros para ti 💌</h2>
+
+ <p>
+ Hay cinco botellas escondidas en este océano.
+ Cada una guarda algo que quiero contarte.
+ </p>
+
+ <div class="bottles" id="bottles"></div>
+
+ <p id="bottleCount">0 de 5 tesoros descubiertos</p>
+
+ <button class="main hidden" id="jellyButton" onclick="showJellies()">
+ Continuar explorando ✨
+ </button>
+
+</section>
+
+<!-- MEDUSAS -->
+
+<section id="jellies" class="hidden">
+
+ <div class="eyebrow">SEGUNDA PARTE · LUCES DEL OCÉANO</div>
+
+ <h2>Las estrellas del mar 🌌</h2>
+
+ <p>
+ Estas pequeñas medusas guardan mensajes.
+ Toca cada una y descubre lo que tienen para ti.
+ </p>
+
+ <div class="jelly-area" id="jellyArea"></div>
+
+ <p id="jellyCount">0 de 3 luces descubiertas</p>
+
+ <button class="main hidden" id="chestButton" onclick="showChest()">
+ Hay un tesoro esperándote 💗
+ </button>
+
+</section>
+
+<!-- COFRE -->
+
+<section id="chestSection" class="hidden">
+
+ <div class="eyebrow">TERCERA PARTE · EL ÚLTIMO TESORO</div>
+
+ <div class="chest">🧰</div>
+
+ <h1>Encontraste algo...</h1>
+
+ <p class="subtitle">
+ Has recorrido este pequeño océano y has descubierto
+ todos sus secretos. Pero todavía hay algo que
+ quiero entregarte.
+ </p>
+
+ <button class="main" onclick="openTreasure()">
+ Abrir mi último regalo 🎁
+ </button>
+
+</section>
+
+<!-- FINAL -->
+
+<section id="finalSection" class="hidden">
+
+ <div class="eyebrow">EL TESORO MÁS BONITO</div>
+
+ <div class="big-heart">💗</div>
+
+ <h1>Mi tesoro eres tú.</h1>
+
+ <div class="card">
+
+  <h2>Para mi Ashley ❤️</h2>
+
+  <p>
+   Mi amor, si has llegado hasta aquí quiero agradecerte
+   por haber recorrido este pequeño océano que preparé
+   especialmente para ti.
+  </p>
+
+  <p>
+   Quizás no sea un océano de verdad, ni tenga tesoros
+   de oro o piedras preciosas, pero tiene algo mucho
+   más importante: un pedacito de todo el amor que
+   siento por ti.
+  </p>
+
+  <p>
+   Gracias por cada sonrisa, cada mensaje, cada llamada,
+   cada palabra bonita, cada momento compartido y
+   cada detalle, incluso esos que quizás tú consideras
+   insignificantes.
+  </p>
+
+  <p>
+   Gracias por darme tu cariño, por tratarme tan bonito,
+   por dejarme ser parte de tu vida y por permitirme
+   compartir contigo mis días.
+  </p>
+
+  <p>
+   Si algún día te preguntas cuánto significas para mí,
+   recuerda que incluso entre millones de personas,
+   me siento afortunado de haber coincidido contigo.
+  </p>
+
+  <p>
+   No sé cuántos océanos existen en este mundo,
+   pero sí sé que ninguno sería tan especial como
+   el pequeño universo que hemos construido con
+   nuestros sentimientos.
+  </p>
+
+  <p>
+   Y algún día espero que podamos mirar el mar juntos,
+   sin kilómetros de por medio, sin pantallas,
+   simplemente estando ahí y disfrutando de ese momento.
+  </p>
+
+  <h2 style="color:#bb6eb5">
+   Te amo muchísimo, Ashley. 🌷
+  </h2>
+
+  <p>
+   Siempre habrá un pequeño lugar en este océano
+   reservado para ti.
+  </p>
+
+  <p>
+   Con muchísimo amor,<br>
+   tu novio. ❤️
+  </p>
+
+ </div>
+
+ <p style="font-family:'Playfair Display';font-size:24px">
+  «De todos los tesoros, tú eres mi favorito».
+ </p>
+
+ <div style="font-size:35px">🌊 🐚 💗 🪼</div>
+
+</section>
+
+<footer>
+ Un océano entero de cariño · Hecho para Ashley 💗
+</footer>
+
+<!-- VENTANA DE MENSAJES -->
+
+<div class="overlay hidden" id="overlay" onclick="closeOutside(event)">
+ <div class="modal">
+  <div id="modalContent"></div>
+  <button class="close" onclick="closeModal()">Guardar este mensaje 💗</button>
+ </div>
+</div>
+
+<script>
+
+// BURBUJAS ANIMADAS
+
+const particles=document.getElementById("particles");
+
+for(let i=0;i<35;i++){
+ const b=document.createElement("div");
+ b.className="bubble";
+
+ const size=5+Math.random()*14;
+ b.style.width=size+"px";
+ b.style.height=size+"px";
+ b.style.left=Math.random()*100+"%";
+ b.style.animationDuration=(7+Math.random()*13)+"s";
+ b.style.animationDelay=(-Math.random()*15)+"s";
+
+ particles.appendChild(b);
+}
+
+// CAMBIAR DE SECCIÓN
+
+function go(id){
+ document.getElementById(id).classList.remove("hidden");
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function enterOcean(){
+ go("explore");
+}
+
+// CINCO MENSAJES
+
+const messages=[
+ {
+  icon:"💌",
+  title:"Gracias por existir",
+  text:"Mi amor, gracias por llegar a mi vida. Gracias por darme tu cariño, por compartir tus días conmigo y por hacerme sentir que tengo a alguien tan especial a mi lado. No sabes cuánto agradezco haberte conocido."
+ },
+ {
+  icon:"🌷",
+  title:"Lo que amo de ti",
+  text:"Amo tu manera de ser, tus ocurrencias, tus palabras, tus pequeños detalles y esa forma tan tuya de hacer especiales hasta los momentos más sencillos. Me encanta seguir descubriendo cada parte de ti."
+ },
+ {
+  icon:"🐚",
+  title:"Nuestros recuerdos",
+  text:"Desde aquel 8 de octubre, cuando nuestros caminos se cruzaron, comenzó una historia que jamás imaginé que llegaría a significar tanto para mí. Si pudiera volver a ese día, volvería a elegir conocerte."
+ },
+ {
+  icon:"🌙",
+  title:"Cuando te extraño",
+  text:"Hay momentos en los que desearía poder estar cerquita de ti, compartir una tarde, caminar juntos o simplemente pasar tiempo a tu lado. Aunque haya kilómetros entre nosotros, quiero seguir encontrando maneras de demostrarte mi cariño."
+ },
+ {
+  icon:"💗",
+  title:"Lo que sueño contigo",
+  text:"Sueño con que algún día podamos compartir muchos momentos sin preocuparnos por la distancia. Quiero que sigamos creciendo, apoyándonos y construyendo algo bonito, con respeto, confianza y muchísimo amor."
+ }
+];
+
+let bottleOpened=0;
+
+const bottleArea=document.getElementById("bottles");
+
+messages.forEach((m,i)=>{
+ const b=document.createElement("button");
+ b.className="bottle";
+
+ b.innerHTML=`
+  <span class="emoji">${m.icon}</span>
+  <strong>Botella ${i+1}</strong>
+  <small>Un secreto espera por ti...</small>
+ `;
+
+ b.onclick=()=>{
+  if(b.dataset.opened)return;
+  b.dataset.opened="yes";
+  bottleOpened++;
+
+  showMessage(m.title,m.text);
+
+  b.style.opacity=".55";
+  b.querySelector("small").textContent="Mensaje descubierto ✨";
+
+  document.getElementById("bottleCount").textContent=
+   `${bottleOpened} de 5 tesoros descubiertos`;
+
+  if(bottleOpened===5){
+   document.getElementById("jellyButton").classList.remove("hidden");
+  }
+ };
+
+ bottleArea.appendChild(b);
+});
+
+// VENTANA DE MENSAJES
+
+function showMessage(title,text){
+ document.getElementById("modalContent").innerHTML=`
+  <div style="font-size:50px">💌</div>
+  <h2>${title}</h2>
+  <p>${text}</p>
+ `;
+
+ document.getElementById("overlay").classList.remove("hidden");
+}
+
+function closeModal(){
+ document.getElementById("overlay").classList.add("hidden");
+}
+
+function closeOutside(e){
+ if(e.target.id==="overlay")closeModal();
+}
+
+// MEDUSAS
+
+function showJellies(){
+ go("jellies");
+}
+
+const jellyMessages=[
+ "Eres una de las casualidades más bonitas que me ha regalado la vida.",
+ "Gracias por cada pequeño detalle que tienes conmigo. Nunca pienses que no lo valoro.",
+ "Si algún día pudiera pedir un deseo, sería tener la oportunidad de compartir contigo muchísimos momentos más."
+];
+
+let jellyOpened=0;
+
+const jellyArea=document.getElementById("jellyArea");
+
+jellyMessages.forEach((msg,i)=>{
+ const b=document.createElement("button");
+ b.className="jelly";
+ b.innerHTML=`<span>🪼</span>Luz ${i+1}`;
+
+ b.onclick=()=>{
+  if(b.dataset.opened)return;
+  b.dataset.opened="yes";
+  jellyOpened++;
+
+  showMessage("Un mensaje del océano ✨",msg);
+
+  b.style.opacity=".4";
+
+  document.getElementById("jellyCount").textContent=
+   `${jellyOpened} de 3 luces descubiertas`;
+
+  if(jellyOpened===3){
+   document.getElementById("chestButton").classList.remove("hidden");
+  }
+ };
+
+ jellyArea.appendChild(b);
+});
+
+// COFRE FINAL
+
+function showChest(){
+ go("chestSection");
+}
+
+function openTreasure(){
+ go("finalSection");
+}
+</script>
+
+</body>
+</html>
